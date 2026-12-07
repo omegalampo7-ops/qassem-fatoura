@@ -100,7 +100,7 @@ fun BillScreen() {
     Text(L.t("People", "عدد الأشخاص"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
       FilledTonalButton(onClick = { if (people > 1) people-- }) { Text("−", fontSize = 20.sp) }
-      Text(if (L.ar) money(people.toDouble()).replace("\u066B00", "") else people.toString(), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+      Text(if (L.ar) money(people.toDouble()).replace("\u066B\u0660\u0660", "") else people.toString(), fontSize = 22.sp, fontWeight = FontWeight.Bold)
       FilledTonalButton(onClick = { if (people < 50) people++ }) { Text("+", fontSize = 20.sp) }
     }
 
@@ -109,7 +109,7 @@ fun BillScreen() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       listOf(0, 5, 10, 12, 15).forEach { p ->
         FilterChip(selected = tip == p, onClick = { tip = p },
-          label = { Text(if (L.ar) money(p.toDouble()).replace("\u066B00", "") + "٪" else "$p%") })
+          label = { Text(if (L.ar) money(p.toDouble()).replace("\u066B\u0660\u0660", "") + "٪" else "$p%") })
       }
     }
 
