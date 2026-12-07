@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -25,6 +27,9 @@ import kotlin.math.ceil
 import kotlin.math.floor
 
 /** Two languages, one screen. Arabic is the default because that is who the app is for. */
+/** Arabic digits for the big number, whatever font the device has. */
+private val BigNumberFont = FontFamily(Font(R.font.noto_sans_arabic))
+
 private object L {
   var ar by mutableStateOf(true)
   fun t(en: String, arText: String) = if (ar) arText else en
@@ -112,9 +117,9 @@ fun BillScreen() {
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
       Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(L.t("Each person pays", "نصيب كل واحد"), fontSize = 15.sp)
-        // Bold at this size renders the Arabic-Indic digits as empty boxes on the emulator font, so the
-        // number keeps the normal weight: the digits have to be readable, not heavy.
-        Text(money(each), fontSize = 34.sp, color = MaterialTheme.colorScheme.primary)
+        // The number carries its own Arabic font: the system font turned the Arabic-Indic digits into empty
+        // boxes at this size, so the app ships the glyphs instead of trusting the device.
+        Text(money(each), fontSize = 34.sp, fontFamily = BigNumberFont, color = MaterialTheme.colorScheme.primary)
         Text(L.t("Total with tip: " + money(grand), "الإجمالي مع البقشيش: " + money(grand)), fontSize = 14.sp)
         Text(L.t("Tip: " + money(tipV), "البقشيش: " + money(tipV)), fontSize = 14.sp)
         if (extra > 0.004) Text(
