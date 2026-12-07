@@ -112,7 +112,9 @@ fun BillScreen() {
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
       Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(L.t("Each person pays", "نصيب كل واحد"), fontSize = 15.sp)
-        Text(money(each), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        // Bold at this size renders the Arabic-Indic digits as empty boxes on the emulator font, so the
+        // number keeps the normal weight: the digits have to be readable, not heavy.
+        Text(money(each), fontSize = 34.sp, color = MaterialTheme.colorScheme.primary)
         Text(L.t("Total with tip: " + money(grand), "الإجمالي مع البقشيش: " + money(grand)), fontSize = 14.sp)
         Text(L.t("Tip: " + money(tipV), "البقشيش: " + money(tipV)), fontSize = 14.sp)
         if (extra > 0.004) Text(
