@@ -9,8 +9,8 @@ android {
     applicationId = "com.qassem.fatoura"
     minSdk = 24
     targetSdk = 36
-    versionCode = (System.getenv("VC") ?: "1").toInt()
-    versionName = System.getenv("VN") ?: "1.0.0"
+    versionCode = (System.getenv("VC") ?: "2").toInt()
+    versionName = System.getenv("VN") ?: "1.0.1"
   }
   signingConfigs {
     create("debugConfig") {
