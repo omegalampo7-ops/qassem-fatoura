@@ -139,6 +139,7 @@ fun BillScreen() {
           cm.setPrimaryClip(android.content.ClipData.newPlainText("split", txt))
           copied = true
         } catch (e: Exception) { }
+        App.showInterstitialIfReady()
       }) { Text(L.t("Copy the result", "انسخ النتيجة")) }
       OutlinedButton(onClick = { total = ""; discount = ""; people = 2; tip = 10; copied = false }) {
         Text(L.t("Clear", "امسح"))
@@ -147,8 +148,8 @@ fun BillScreen() {
     if (copied) Text(L.t("Copied.", "اتنسخت."), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 
     Spacer(Modifier.height(18.dp))
-    Text(L.t("No ads, no account, no internet. Your numbers stay on this phone.",
-             "من غير إعلانات، ومن غير حساب، ومن غير إنترنت. أرقامك بتفضل على الموبايل ده."),
+    Text(L.t("No account needed. Your numbers stay on this phone. A short ad appears after you copy the result.",
+             "من غير حساب. أرقامك بتفضل على الموبايل ده. بيظهر إعلان قصير بعد ما تنسخ النتيجة."),
       fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
     Spacer(Modifier.height(24.dp))
   }

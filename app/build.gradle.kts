@@ -50,4 +50,6 @@ dependencies {
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.core.ktx)
+  // Monetag In-App SDK (ads that do not need a Google Play listing).
+  implementation("co.notix:android-sdk:0.1.86")
 }
