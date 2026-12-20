@@ -112,9 +112,6 @@ fun BillScreen() {
       Text(L.t("Split the bill", "قسّم الفاتورة"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
       TextButton(onClick = { L.ar = !L.ar }) { Text(if (L.ar) "EN" else "ع") }
     }
-    Text(L.t("Works offline. Your numbers stay on the phone.", "بيشتغل من غير إنترنت. أرقامك بتفضل على الموبايل."),
-      fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
-
     Spacer(Modifier.height(8.dp))
     OutlinedTextField(
       value = total, onValueChange = { total = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
