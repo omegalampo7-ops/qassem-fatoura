@@ -105,9 +105,18 @@ jobs:
             adb shell am start -W -n com.qassem.fatoura/.MainActivity
             sleep 15
             adb exec-out screencap -p > shots/qassem-1.png
-            adb shell input tap 540 1200
-            sleep 4
+            # real numbers on screen: a bill total, a tip and a party of four
+            adb shell input tap 360 650
+            sleep 2
+            adb shell input text "420"
+            adb shell input keyevent 111
+            sleep 2
+            adb shell input tap 500 1240
+            sleep 3
             adb exec-out screencap -p > shots/qassem-2.png
+            adb shell input tap 590 1385
+            sleep 3
+            adb exec-out screencap -p > shots/qassem-3.png
             adb logcat -d > shots/qassem-logcat.txt
             echo "--- ad lines in logcat ---"
             grep -iE 'ads|adview|admob|consent' shots/qassem-logcat.txt | tail -40 || true
