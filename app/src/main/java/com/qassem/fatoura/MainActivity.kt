@@ -160,7 +160,12 @@ fun BillScreen() {
       }
     }
 
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(12.dp))
+    Text(L.t("Your numbers stay on this phone. The only thing that leaves the phone is the ad request itself, and that is what keeps the app free.",
+             "أرقامك بتفضل على الموبايل. الحاجة الوحيدة اللي بتطلع من الموبايل هي طلب الإعلان نفسه — وهو اللي بيخلّي التطبيق مجاني."),
+      fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
+
+    Spacer(Modifier.height(12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
       Button(onClick = {
         val txt = if (L.ar) "الفاتورة ${money(grand)} ÷ $people = ${money(each)} للفرد"
@@ -179,10 +184,6 @@ fun BillScreen() {
     }
     if (copied) Text(L.t("Copied.", "اتنسخت."), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 
-    Spacer(Modifier.height(18.dp))
-    Text(L.t("Your numbers stay on this phone. The only thing that leaves the phone is the ad request itself, and that is what keeps the app free.",
-             "أرقامك بتفضل على الموبايل. الحاجة الوحيدة اللي بتطلع من الموبايل هي طلب الإعلان نفسه — وهو اللي بيخلّي التطبيق مجاني."),
-      fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
     // keep the last row clear of the system navigation bar
     Spacer(Modifier.height(40.dp))
     }
