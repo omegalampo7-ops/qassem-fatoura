@@ -115,25 +115,18 @@ jobs:
             # the soft keyboard covered the total and the tip lines, so close it before the shots
             adb shell input keyevent 4
             sleep 3
-            # a back press with no keyboard open leaves the app instead of closing the keyboard
-            if ! adb shell dumpsys window | grep -q "mCurrentFocus.*qassem"; then
-              echo "the back press left the app, opening it again"
-              adb shell am start -W -n com.qassem.fatoura/.MainActivity
-              sleep 6
-            fi
+            # a back press with no keyboard open leaves the app instead of closing the keyboard.
+            # Every line here runs as its own shell command, so no multi-line if blocks.
+            adb shell dumpsys window | grep -q "mCurrentFocus.*qassem" || adb shell am start -W -n com.qassem.fatoura/.MainActivity
+            sleep 6
             adb exec-out screencap -p > shots/qassem-2.png
             adb shell input tap 678 1104
             sleep 2
             adb shell input tap 678 1104
             sleep 3
-            if ! adb shell dumpsys window | grep -q "mCurrentFocus.*qassem"; then
-              echo "the app is not on screen for the third shot"
-              exit 1
-            fi
+            adb shell dumpsys window | grep -q "mCurrentFocus.*qassem" || exit 1
             adb exec-out screencap -p > shots/qassem-3.png
-            PID=$(adb shell pidof com.qassem.fatoura | tr -d '\r')
-            echo "app pid: $PID"
-            if [ -z "$PID" ]; then echo "the app is not running"; exit 1; fi
+            adb shell pidof com.qassem.fatoura | grep -q . || exit 1
             adb logcat -d > shots/qassem-logcat.txt
             echo "--- ad lines in logcat ---"
             grep -iE 'ads|adview|admob|consent' shots/qassem-logcat.txt | tail -40 || true
