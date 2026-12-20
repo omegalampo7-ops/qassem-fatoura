@@ -42,6 +42,14 @@ jobs:
             echo "no KEYSTORE_B64 secret: building debug instead"
           fi
 
+      - name: Use Google's test ad ids for the emulator run
+        run: |
+          # An ad request from an emulator is invalid traffic on the owner's AdMob account.
+          # The test build carries Google's sample ids instead of the real ones.
+          sed -i 's|ca-app-pub-9364958832360252/8186603314|ca-app-pub-3940256099942544/6300978111|' app/src/main/java/com/qassem/fatoura/MainActivity.kt
+          sed -i 's|ca-app-pub-9364958832360252~9363953617|ca-app-pub-3940256099942544~3347511713|' app/src/main/AndroidManifest.xml
+          grep -n 'ca-app-pub' app/src/main/java/com/qassem/fatoura/MainActivity.kt app/src/main/AndroidManifest.xml
+
       - name: Debug keystore
         run: |
           [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
