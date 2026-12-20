@@ -112,11 +112,14 @@ jobs:
             sleep 2
             adb shell input keyevent 111
             sleep 2
+            # the soft keyboard covered the total and the tip lines, so close it before the shots
+            adb shell input keyevent 4
+            sleep 3
             adb exec-out screencap -p > shots/qassem-2.png
             adb shell input tap 678 983
             sleep 2
             adb shell input tap 678 983
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > shots/qassem-3.png
             adb logcat -d > shots/qassem-logcat.txt
             echo "--- ad lines in logcat ---"
