@@ -1,0 +1,121 @@
+name: Build and test
+
+# Builds the app, runs it on an emulator and saves screenshots.
+# When the KEYSTORE_B64 secret exists the release APK is signed with the app's
+# own key; without it the job still builds a debug APK and still runs the test.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the built APK to the apk release tag
+        required: true
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Restore the release keystore when the secret is present
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/qassem.p12"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+            echo "keystore restored"
+          else
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+            echo "no KEYSTORE_B64 secret: building debug instead"
+          fi
+
+      - name: Build
+        env:
+          RELEASE_KEYSTORE: ${{ runner.temp }}/qassem.p12
+          RELEASE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          if [ "$SIGNED" = "true" ]; then
+            ./gradlew assembleRelease --stacktrace
+          else
+            ./gradlew assembleDebug --stacktrace
+          fi
+
+      - name: Collect the APK and show its package, version and signer
+        run: |
+          set -e
+          if [ "$SIGNED" = "true" ]; then APK=$(ls app/build/outputs/apk/release/*.apk | head -1); else APK=$(ls app/build/outputs/apk/debug/*.apk | head -1); fi
+          cp "$APK" out.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/aapt2" dump badging out.apk | grep -E '^package:'
+          "$BT/apksigner" verify --print-certs out.apk || true
+          sha256sum out.apk
+
+      - name: Keep the APK as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out.apk
+          if-no-files-found: error
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-android.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on the emulator, screenshot it, and read the ad logs
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            set -x
+            mkdir -p shots
+            adb install -r out.apk
+            adb shell am start -W -n com.qassem.fatoura/.MainActivity
+            sleep 15
+            adb exec-out screencap -p > shots/qassem-1.png
+            adb shell input tap 540 1200
+            sleep 4
+            adb exec-out screencap -p > shots/qassem-2.png
+            adb logcat -d > shots/qassem-logcat.txt
+            echo "--- ad lines in logcat ---"
+            grep -iE 'ads|adview|admob|consent' shots/qassem-logcat.txt | tail -40 || true
+            echo "--- crash lines ---"
+            grep -iE 'FATAL|AndroidRuntime' shots/qassem-logcat.txt | tail -20 || true
+            ls -l shots
+
+      - name: Commit the screenshots
+        run: |
+          git config user.name "lampo-bot"
+          git config user.email "lampo-bot@users.noreply.github.com"
+          git add shots
+          git commit -m "emulator screenshots and logcat" || echo "nothing to commit"
+          git push || echo "push failed"
+
+      - name: Publish the APK when asked
+        if: ${{ inputs.publish == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: apk
+          files: out.apk
+          fail_on_unmatched_files: true
