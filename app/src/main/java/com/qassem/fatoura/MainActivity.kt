@@ -161,7 +161,7 @@ fun BillScreen() {
     }
 
     Spacer(Modifier.height(14.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
       Button(onClick = {
         val txt = if (L.ar) "الفاتورة ${money(grand)} ÷ $people = ${money(each)} للفرد"
         else "Bill ${money(grand)} / $people = ${money(each)} each"
@@ -171,8 +171,10 @@ fun BillScreen() {
           copied = true
         } catch (e: Exception) { }
       }) { Text(L.t("Copy the result", "انسخ النتيجة")) }
+      // "Start over" and not "Clear": next to "Copy the result" a two-letter difference read as the
+      // same button, and one of them wipes what the user typed.
       OutlinedButton(onClick = { total = ""; discount = ""; people = 2; tip = 10; copied = false }) {
-        Text(L.t("Clear", "امسح"))
+        Text(L.t("Start over", "ابدأ من جديد"))
       }
     }
     if (copied) Text(L.t("Copied.", "اتنسخت."), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
@@ -181,7 +183,8 @@ fun BillScreen() {
     Text(L.t("Your numbers stay on this phone. The only thing that leaves the phone is the ad request itself, and that is what keeps the app free.",
              "أرقامك بتفضل على الموبايل. الحاجة الوحيدة اللي بتطلع من الموبايل هي طلب الإعلان نفسه — وهو اللي بيخلّي التطبيق مجاني."),
       fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
-    Spacer(Modifier.height(24.dp))
+    // keep the last row clear of the system navigation bar
+    Spacer(Modifier.height(40.dp))
     }
   }
 }
