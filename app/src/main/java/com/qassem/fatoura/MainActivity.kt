@@ -40,11 +40,10 @@ private object L {
 }
 
 private fun money(v: Double): String {
-  val s = String.format(Locale.US, "%.2f", v)
-  return if (L.ar) s.replace("0", "\u0660").replace("1", "\u0661").replace("2", "\u0662")
-    .replace("3", "\u0663").replace("4", "\u0664").replace("5", "\u0665").replace("6", "\u0666")
-    .replace("7", "\u0667").replace("8", "\u0668").replace("9", "\u0669").replace(".", "\u066B")
-  else s
+  // One numeral system on the whole screen: Western digits with a dot for the decimal separator.
+  // Mixing Arabic-Indic and Western digits looked wrong side by side, and a comma decimal mark reads
+  // as a thousands separator to many people (115,50 -> eleven thousand five hundred and fifty).
+  return String.format(Locale.US, "%.2f", v)
 }
 
 /** The one ad in the app: a banner at the bottom of the screen. */
@@ -121,7 +120,7 @@ fun BillScreen() {
     Text(L.t("People", "عدد الأشخاص"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
       FilledTonalButton(onClick = { if (people > 1) people-- }) { Text("−", fontSize = 20.sp) }
-      Text(if (L.ar) money(people.toDouble()).replace("\u066B\u0660\u0660", "") else people.toString(), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+      Text(people.toString(), fontSize = 22.sp, fontWeight = FontWeight.Bold)
       FilledTonalButton(onClick = { if (people < 50) people++ }) { Text("+", fontSize = 20.sp) }
     }
 
@@ -130,7 +129,7 @@ fun BillScreen() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       listOf(0, 5, 10, 12, 15).forEach { p ->
         FilterChip(selected = tip == p, onClick = { tip = p },
-          label = { Text(if (L.ar) money(p.toDouble()).replace("\u066B\u0660\u0660", "") + "٪" else "$p%") })
+          label = { Text("$p%") })
       }
     }
 
