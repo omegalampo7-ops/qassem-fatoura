@@ -115,19 +115,19 @@ fun BillScreen() {
     Text(L.t("Works offline. Your numbers stay on the phone.", "بيشتغل من غير إنترنت. أرقامك بتفضل على الموبايل."),
       fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
 
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(8.dp))
     OutlinedTextField(
       value = total, onValueChange = { total = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
       label = { Text(L.t("Bill total", "إجمالي الفاتورة")) }, singleLine = true,
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
 
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(8.dp))
     OutlinedTextField(
       value = discount, onValueChange = { discount = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
       label = { Text(L.t("Discount (optional)", "خصم (اختياري)")) }, singleLine = true,
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
 
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(10.dp))
     Text(L.t("People", "عدد الأشخاص"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
       FilledTonalButton(onClick = { if (people > 1) people-- }) { Text("−", fontSize = 20.sp) }
@@ -135,7 +135,7 @@ fun BillScreen() {
       FilledTonalButton(onClick = { if (people < 50) people++ }) { Text("+", fontSize = 20.sp) }
     }
 
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(10.dp))
     Text(L.t("Tip", "البقشيش"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       listOf(0, 5, 10, 12, 15).forEach { p ->
@@ -144,13 +144,13 @@ fun BillScreen() {
       }
     }
 
-    Spacer(Modifier.height(20.dp))
+    Spacer(Modifier.height(12.dp))
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-      Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+      Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(L.t("Each person pays", "نصيب كل واحد"), fontSize = 15.sp)
         // The number carries its own Arabic font: the system font turned the Arabic-Indic digits into empty
         // boxes at this size, so the app ships the glyphs instead of trusting the device.
-        Text(money(each), fontSize = 34.sp, fontFamily = BigNumberFont, color = MaterialTheme.colorScheme.primary)
+        Text(money(each), fontSize = 30.sp, fontFamily = BigNumberFont, color = MaterialTheme.colorScheme.primary)
         Text(L.t("Total with tip: " + money(grand), "الإجمالي مع البقشيش: " + money(grand)), fontSize = 14.sp)
         Text(L.t("Tip: " + money(tipV), "البقشيش: " + money(tipV)), fontSize = 14.sp)
         if (extra > 0.004) Text(
@@ -160,7 +160,7 @@ fun BillScreen() {
       }
     }
 
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(10.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
       Button(onClick = {
         val txt = if (L.ar) "الفاتورة ${money(grand)} ÷ $people = ${money(each)} للفرد"
