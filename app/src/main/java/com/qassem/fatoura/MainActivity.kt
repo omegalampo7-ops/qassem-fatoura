@@ -101,6 +101,9 @@ fun BillScreen() {
   val extra = eachUp * people - grand
 
   Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+    // The banner is pinned above the scrolling content. Placed at the bottom of the column the ad view
+    // drew itself at the top of the window instead, over the title, so it lives where it renders.
+    BannerAd()
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(18.dp)) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
       Text(L.t("Split the bill", "قسّم الفاتورة"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
@@ -178,7 +181,4 @@ fun BillScreen() {
     Spacer(Modifier.height(24.dp))
     }
   }
-  // Pinned to the bottom of the screen, inside the safe area, so the banner is never
-  // half-cut and never sits under the system navigation bar.
-  BannerAd()
 }
