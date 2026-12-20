@@ -52,7 +52,7 @@ private const val BANNER_UNIT = "ca-app-pub-9364958832360252/8186603314"
 @Composable
 private fun BannerAd() {
   AndroidView(
-    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
     factory = { context ->
       AdView(context).apply {
         adUnitId = BANNER_UNIT
@@ -96,7 +96,8 @@ fun BillScreen() {
   val eachUp = ceil(each)
   val extra = eachUp * people - grand
 
-  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
+  Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(18.dp)) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
       Text(L.t("Split the bill", "قسّم الفاتورة"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
       TextButton(onClick = { L.ar = !L.ar }) { Text(if (L.ar) "EN" else "ع") }
@@ -167,11 +168,13 @@ fun BillScreen() {
     if (copied) Text(L.t("Copied.", "اتنسخت."), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 
     Spacer(Modifier.height(18.dp))
-    BannerAd()
-    Spacer(Modifier.height(14.dp))
     Text(L.t("Your numbers stay on this phone. The only thing that leaves the phone is the ad request itself, and that is what keeps the app free.",
              "أرقامك بتفضل على الموبايل. الحاجة الوحيدة اللي بتطلع من الموبايل هي طلب الإعلان نفسه — وهو اللي بيخلّي التطبيق مجاني."),
       fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
     Spacer(Modifier.height(24.dp))
+    }
   }
+  // Pinned to the bottom of the screen, inside the safe area, so the banner is never
+  // half-cut and never sits under the system navigation bar.
+  BannerAd()
 }
