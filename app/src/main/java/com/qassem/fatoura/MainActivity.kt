@@ -51,16 +51,20 @@ private const val BANNER_UNIT = "ca-app-pub-9364958832360252/8186603314"
 
 @Composable
 private fun BannerAd() {
-  AndroidView(
-    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-    factory = { context ->
-      AdView(context).apply {
-        adUnitId = BANNER_UNIT
-        setAdSize(AdSize.BANNER)
-        loadAd(AdRequest.Builder().build())
+  // A fixed-height box: an AndroidView given only a width measures to nothing and then paints at the
+  // top of the window, over the title. The box gives it real bounds where it belongs.
+  Box(Modifier.fillMaxWidth().height(58.dp).padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+    AndroidView(
+      modifier = Modifier.fillMaxWidth().fillMaxHeight(),
+      factory = { context ->
+        AdView(context).apply {
+          adUnitId = BANNER_UNIT
+          setAdSize(AdSize.BANNER)
+          loadAd(AdRequest.Builder().build())
+        }
       }
-    }
-  )
+    )
+  }
 }
 
 class MainActivity : ComponentActivity() {
