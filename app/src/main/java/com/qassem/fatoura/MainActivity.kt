@@ -22,6 +22,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -41,6 +45,23 @@ private fun money(v: Double): String {
     .replace("3", "\u0663").replace("4", "\u0664").replace("5", "\u0665").replace("6", "\u0666")
     .replace("7", "\u0667").replace("8", "\u0668").replace("9", "\u0669").replace(".", "\u066B")
   else s
+}
+
+/** The one ad in the app: a banner at the bottom of the screen. */
+private const val BANNER_UNIT = "ca-app-pub-9364958832360252/8186603314"
+
+@Composable
+private fun BannerAd() {
+  AndroidView(
+    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+    factory = { context ->
+      AdView(context).apply {
+        adUnitId = BANNER_UNIT
+        setAdSize(AdSize.BANNER)
+        loadAd(AdRequest.Builder().build())
+      }
+    }
+  )
 }
 
 class MainActivity : ComponentActivity() {
@@ -147,8 +168,10 @@ fun BillScreen() {
     if (copied) Text(L.t("Copied.", "اتنسخت."), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
 
     Spacer(Modifier.height(18.dp))
-    Text(L.t("No ads, no account, no internet. Your numbers stay on this phone.",
-             "من غير إعلانات، ومن غير حساب، ومن غير إنترنت. أرقامك بتفضل على الموبايل ده."),
+    BannerAd()
+    Spacer(Modifier.height(14.dp))
+    Text(L.t("Your numbers stay on this phone. The only thing that leaves the phone is the ad request itself, and that is what keeps the app free.",
+             "أرقامك بتفضل على الموبايل. الحاجة الوحيدة اللي بتطلع من الموبايل هي طلب الإعلان نفسه — وهو اللي بيخلّي التطبيق مجاني."),
       fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Start)
     Spacer(Modifier.height(24.dp))
   }
