@@ -9,8 +9,8 @@ android {
     applicationId = "com.qassem.fatoura"
     minSdk = 24
     targetSdk = 36
-    versionCode = (System.getenv("VC") ?: "4").toInt()
-    versionName = System.getenv("VN") ?: "1.0.3"
+    versionCode = (System.getenv("VC") ?: "5").toInt()
+    versionName = System.getenv("VN") ?: "1.0.4"
   }
   signingConfigs {
     create("debugConfig") {
@@ -50,4 +50,5 @@ dependencies {
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.core.ktx)
+  implementation(libs.play.services.ads)
 }
