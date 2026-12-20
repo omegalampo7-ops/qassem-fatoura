@@ -104,7 +104,10 @@ fun BillScreen() {
     // The banner is pinned above the scrolling content. Placed at the bottom of the column the ad view
     // drew itself at the top of the window instead, over the title, so it lives where it renders.
     BannerAd()
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(18.dp)) {
+    // Keep a real gap between the banner and the first thing you can tap: an accidental tap on an ad
+    // is a policy violation, and the language button sits at the top of the content.
+    Spacer(Modifier.height(26.dp))
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 18.dp)) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
       Text(L.t("Split the bill", "قسّم الفاتورة"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
       TextButton(onClick = { L.ar = !L.ar }) { Text(if (L.ar) "EN" else "ع") }
